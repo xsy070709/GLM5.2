@@ -1,0 +1,4 @@
+signal,rank,value,interpretation
+Confirmed Success,3,9.43%±4.52%,Real task completion signal.
+Praise vs Complaint,3,14.88%±9.11%,User feedback sentiment signal.
+Tool Hallucination,2,1.86%±0.23%,Arena's signal leaderboard places GLM-5.2 near the top.

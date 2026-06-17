@@ -1,0 +1,286 @@
+\documentclass[UTF8,zihao=-4]{ctexart}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  urlcolor=blue!60!black,
+  citecolor=blue!60!black
+}
+\graphicspath{{figures/}{screenshots/}}
+\setlist[itemize]{leftmargin=2em,itemsep=0.2em,topsep=0.2em}
+\captionsetup{font=small}
+\emergencystretch=4em
+
+\title{\textbf{GLM-5.2 在 Arena Leaderboard 的细分排名分析报告}}
+\author{xusy，codex}
+\date{数据抓取与截图日期：2026年6月17日}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+本文基于 Arena.ai Leaderboard 在 2026年6月17日抓取的公开页面、HTML 备份和截图，对 GLM-5.2（页面中显示为 \texttt{glm-5.2 (max)} 或 \texttt{GLM 5.2 (Max)}）在 Text、Code/WebDev 与 Agent 三类榜单中的位置进行交叉分析。核心结论是：GLM-5.2 在 WebDev 榜单上表现最突出，排名第2且排名区间稳定为 2--2；在 Text 总榜中位列第25，但 Coding 与 Hard Prompts 两个细分方向明显更强；在 Agent 榜单中总榜第10，同时在 Confirmed Success、Praise vs Complaint、Tool Hallucination 三个信号榜分别进入第3、第3和第2。报告保留了原始网页、结构化数据、下载图片和截图，便于后续复核。
+\end{abstract}
+
+\section{数据来源与处理方法}
+
+本报告使用 Arena.ai 的公开 Leaderboard 页面作为排名数据源，抓取日期为 2026年6月17日。网页自身显示的更新时间分别为：Text 与 WebDev 页面为 2026年6月16日，Agent 页面为 2026年6月15日。主要来源包括 Arena 总览页\footnote{\url{https://arena.ai/leaderboard}}、Text 总榜\footnote{\url{https://arena.ai/leaderboard/text}}、Text 细分页、Code Arena WebDev 页\footnote{\url{https://arena.ai/leaderboard/code/webdev}}、WebDev Labs 视图\footnote{\url{https://arena.ai/leaderboard/code/webdev?rankBy=labs}}和 Agent Arena 页\footnote{\url{https://arena.ai/leaderboard/agent}}。模型许可证、发布方、架构和上下文长度等基本信息以 Hugging Face 官方发布页 \texttt{zai-org/GLM-5.2}\footnote{\url{https://huggingface.co/zai-org/GLM-5.2}}、其 README、LICENSE 与 config 为准。
+
+本地留存材料包括三类：第一，网页原始 HTML 与可读文本，保存在 \texttt{data/}；第二，校正后的结构化汇总，保存在 \texttt{data/glm52\_rankings\_corrected.csv}、\texttt{data/glm52\_rankings\_corrected.json} 与 \texttt{data/glm52\_agent\_signals.csv}；第三，页面截图与下载图片，保存在 \texttt{screenshots/} 与 \texttt{figures/}。此外，Hugging Face 官方 README、LICENSE 与 config 已分别保存为 \texttt{data/huggingface\_glm52\_README.md}、\texttt{data/huggingface\_glm52\_LICENSE} 和 \texttt{data/huggingface\_glm52\_config.json}。由于 Arena 是动态榜单，本文所有排名均应理解为抓取时点快照，而非长期固定结论。
+
+\section{总体结论}
+
+从跨榜单结果看，GLM-5.2 的优势最集中在代码与 Agent 任务，而普通文本偏好榜处于强模型集团的中上层。具体而言：
+
+\begin{itemize}
+  \item \textbf{WebDev 是最强项。} Code Arena 的 WebDev Overall 榜显示 GLM-5.2 排名第2，分数为 1595\textsuperscript{+16}/\textsubscript{-16}，排名区间为 2--2，样本量为 1,641 票；Labs 视图中 Z.ai 也位列第2。
+  \item \textbf{Text 总榜进入头部梯队但并非最靠前。} Text Overall 第25，分数为 1471$\pm$10，排名区间 8--37，说明其可能位置仍有较宽不确定性。
+  \item \textbf{Text 细分中 Coding 与 Hard Prompts 更突出。} Coding 第11，Hard Prompts 第17；Instruction Following 与 Longer Query 均为第19；Expert 与 Creative Writing 均为第29；Math 在总览中未显示有效排名。
+  \item \textbf{Agent 榜单呈现“总榜前十、关键信号更强”的形态。} Agent Overall 第10，Net Improvement 为 4.37\%$\pm$2.48\%，同时 Confirmed Success、Praise vs Complaint、Tool Hallucination 三个信号榜分别为第3、第3、第2。
+  \item \textbf{成本、长上下文与开放许可证组合有竞争力。} Arena 的 Text 与 WebDev 页面显示 GLM-5.2 价格为 \$1.40/\$4.40（按百万 token 输入/输出）；Hugging Face 官方发布标注 MIT 许可证、英文/中文、Transformers 与 Safetensors，并在模型卡中说明其具备 1M-token context。
+\end{itemize}
+
+\section{官方发布基本信息}
+
+为避免将榜单页面中的简略标注误读为完整模型信息，本文将 GLM-5.2 的许可证和基础技术信息统一回溯到 Hugging Face 官方发布页 \texttt{zai-org/GLM-5.2}。该页面标注模型归属 \texttt{zai-org}，页面组织为 Z.ai；模型卡 YAML 标注 \texttt{license: mit}、\texttt{library\_name: transformers}、\texttt{pipeline\_tag: text-generation}，语言为英文和中文；页面侧栏显示 Safetensors、模型规模 753B params，张量类型包含 BF16 与 F32。官方 README 还明确把 GLM-5.2 描述为面向 long-horizon tasks 的最新旗舰模型，并强调 1M-token context、改进的 IndexShare 架构和 MIT 开源许可证。
+
+\begin{table}[H]
+\centering
+\caption{GLM-5.2 官方发布基本信息（Hugging Face \texttt{zai-org/GLM-5.2}）}
+\begin{tabular}{p{3.4cm}p{10.5cm}}
+\toprule
+字段 & 信息 \\
+\midrule
+官方仓库 & \texttt{zai-org/GLM-5.2} \\
+发布组织 & Z.ai / \texttt{zai-org} \\
+任务类型 & Text Generation / conversational \\
+主要框架与格式 & Transformers；Safetensors \\
+语言 & English；Chinese \\
+许可证 & MIT（官方模型卡与 LICENSE 均标注） \\
+模型规模 & 753B params（Hugging Face 页面显示） \\
+架构 & \texttt{GlmMoeDsaForCausalLM}，\texttt{model\_type=glm\_moe\_dsa} \\
+上下文长度 & 1M token；config 中 \texttt{max\_position\_embeddings=1048576} \\
+精度/张量 & config 为 \texttt{bfloat16}；页面显示 BF16 / F32 \\
+局部配置 & 78 层、64 attention heads、每 token 8 experts \\
+本地部署支持 & 官方 README 列出 SGLang、vLLM、xLLM、Transformers、KTransformers \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{huggingface_glm52_bench_52.png}
+\caption{Hugging Face 官方模型卡引用的 GLM-5.2 benchmark 图，已下载保存为本地证据。}
+\end{figure}
+
+\section{排名总览}
+
+\begin{table}[H]
+\centering
+\caption{GLM-5.2 在 Text Arena 总览与细分榜中的排名}
+\begin{tabular}{lcccc}
+\toprule
+榜单 & 排名 & 排名区间 & 分数 & 样本量 \\
+\midrule
+Text Overall & 25 & 8--37 & 1471$\pm$10 & 3,357 票 \\
+Expert & 29 & 4--85 & 1489$\pm$31 & 340 票 \\
+Hard Prompts & 17 & 6--36 & 1497$\pm$13 & 2,148 票 \\
+Coding & 11 & 2--46 & 1526$\pm$20 & 913 票 \\
+Math & -- & -- & -- & -- \\
+Creative Writing & 29 & 8--57 & 1445$\pm$24 & 623 票 \\
+Instruction Following & 19 & 7--43 & 1468$\pm$18 & 1,122 票 \\
+Longer Query & 19 & 6--41 & 1485$\pm$16 & 1,468 票 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{glm52_text_ranks.png}
+\caption{GLM-5.2 在 Text Arena 各细分榜中的排名。横轴为 Arena 名次，数值越小代表排名越靠前。}
+\end{figure}
+
+这组结果显示，GLM-5.2 并不是在所有文本任务上平均领先，而是呈现明显的能力分布：Coding 的名次最靠前，Hard Prompts 次之，Instruction Following 与 Longer Query 稳定在第19，Expert 与 Creative Writing 则落在第29。Math 栏位在 Arena 总览中显示为缺失，本文不对其数学偏好排名作推断。
+
+\section{Code Arena / WebDev 分析}
+
+WebDev 是 GLM-5.2 最亮眼的公开榜单位置。Arena 的 Code Arena WebDev Overall 页面显示，该榜单更新于 2026年6月16日，包含 381,168 票和 90 个模型；GLM-5.2 排名第2，仅位于 \texttt{claude-fable-5} 之后，排名区间固定为 2--2。这一点比 Text 细分榜的宽区间更有解释力：即使考虑 Arena 的不确定性估计，WebDev 中 GLM-5.2 的相对位置仍然非常稳定。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{arena_webdev_glm52.png}
+\caption{Arena Code Arena WebDev 页面截图：GLM-5.2 排名第2，分数 1595\textsuperscript{+16}/\textsubscript{-16}，排名区间 2--2。}
+\end{figure}
+
+WebDev 榜单任务描述强调前端网页开发与需要多步推理的 agentic coding workflow。结合 GLM-5.2 在 Text Coding 中第11的结果，可以看到两个层次的差异：普通文本 Coding 偏好榜衡量的是文本对话中的编程回答偏好；WebDev 更接近端到端网页构建与修复场景。GLM-5.2 在后者达到第2，说明其优势可能不只来自代码知识，还包括需求理解、页面结构组织、调试迭代与工具使用链条。
+
+\section{Text Arena 细分分析}
+
+Text Arena 总榜覆盖范围更宽，GLM-5.2 排名第25，分数为 1471$\pm$10，样本量为 3,357 票。页面显示 Text Arena 总体包含 6,917,183 票和 367 个模型，因此第25名意味着 GLM-5.2 已进入头部约 7\% 的模型区间；但排名区间 8--37 也提示，当前样本下无法把第25名理解成精确点位。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{arena_text_overall_glm52.png}
+\caption{Arena Text Overall 页面截图：GLM-5.2 排名第25，分数 1471$\pm$10，排名区间 8--37。}
+\end{figure}
+
+\subsection{Coding 与 Hard Prompts}
+
+Text Coding 第11是 GLM-5.2 在 Text 侧最靠前的细分成绩。其分数为 1526$\pm$20，排名区间为 2--46，样本量为 913 票。这个结果与 WebDev 第2形成呼应，说明 GLM-5.2 在代码相关任务上有一致优势。不过，Text Coding 的排名区间仍然很宽，主要原因是样本量较小、模型间分数接近，因此更适合解读为“强势进入前列”，而不是精确锁定第11。
+
+Hard Prompts 第17，分数 1497$\pm$13，样本量 2,148 票，排名区间 6--36。该结果显示 GLM-5.2 在高难、复杂、可能需要更强指令整合和推理的提示中也具备较强竞争力。Hard Prompts 的样本量高于 Coding，排名区间也相对收窄，是 Text 侧较可靠的优势证据之一。
+
+\subsection{Instruction Following 与 Longer Query}
+
+Instruction Following 与 Longer Query 均排名第19，分别为 1468$\pm$18 与 1485$\pm$16。这两个细分项对长上下文、指令约束和多条件保持能力较敏感。GLM-5.2 在页面中显示 1M context，而 Longer Query 第19说明其长上下文容量并不自动等同于偏好榜顶尖排名；但它确实保持在前20附近，未出现长输入场景明显掉队。
+
+\subsection{Expert 与 Creative Writing}
+
+Expert 与 Creative Writing 均为第29。Expert 的样本量仅 340 票，排名区间达到 4--85，是所有已列文本细分中不确定性最大的一个。Creative Writing 为 623 票，排名区间 8--57，也不宜过度精确解读。就当前快照而言，这两个方向显示 GLM-5.2 可以进入头部模型群，但并非其最突出的细分优势。
+
+\section{Agent Arena 分析}
+
+Agent Arena 页面更新于 2026年6月15日，显示总计 748,138 个 sessions、27 个模型。Arena 对 Agent 榜单的描述聚焦工具编排、真实任务完成、可靠性、可控性和工具幻觉等信号。GLM-5.2 在 Agent Overall 中排名第10，排名区间 3--13，Net Improvement 为 4.37\%$\pm$2.48\%，样本量为 9,625 sessions。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{arena_agent_glm52.png}
+\caption{Arena Agent Overall 页面截图：GLM-5.2 排名第10，Net Improvement 4.37\%$\pm$2.48\%。}
+\end{figure}
+
+更值得关注的是信号榜。GLM-5.2 在 Confirmed Success 中第3，说明其在用户明确确认的任务完成信号上靠前；在 Praise vs Complaint 中第3，说明用户正面反馈相对投诉的表现也靠前；在 Tool Hallucination 中第2，说明 Arena 的工具幻觉相关信号榜把它放在非常靠前的位置。三项信号共同指向一个结论：GLM-5.2 的 Agent 表现并非只靠总体净提升，而是在完成确认、用户反馈和工具可靠性上同时上榜。
+
+\begin{table}[H]
+\centering
+\caption{GLM-5.2 在 Agent Arena 信号榜中的位置}
+\begin{tabular}{lclp{6.8cm}}
+\toprule
+信号 & 排名 & 数值 & 解释 \\
+\midrule
+Confirmed Success & 3 & 9.43\%$\pm$4.52\% & 真实任务完成确认信号靠前。 \\
+Praise vs Complaint & 3 & 14.88\%$\pm$9.11\% & 用户正面反馈相对投诉的信号靠前。 \\
+Tool Hallucination & 2 & 1.86\%$\pm$0.23\% & 工具幻觉相关信号榜位居前列，指向较强工具可靠性。 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{glm52_agent_signals.png}
+\caption{GLM-5.2 在 Agent Arena 三个信号榜中的排名。}
+\end{figure}
+
+\section{价格、许可证与上下文窗口}
+
+Arena 的 Text 与 WebDev 页面均显示 GLM-5.2 的价格为 \$1.40/\$4.40。许可证、上下文窗口和模型基本信息则以 Hugging Face 官方发布为准：官方模型卡与 LICENSE 均标注 MIT；README 明确说明 GLM-5.2 具备 1M-token context；config 中 \texttt{max\_position\_embeddings=1048576}。与榜单中若干高价闭源模型相比，这一组合给 GLM-5.2 带来三个实用层面的含义：
+
+\begin{itemize}
+  \item 对代码与前端开发任务，WebDev 第2叠加较低价格，使其在高频开发辅助场景中具备较强性价比。
+  \item 官方发布中的 1M context 对长文档、代码库、多文件上下文和长链路 Agent 任务有现实价值；但 Longer Query 第19也说明长上下文只是能力条件之一，不能直接替代指令遵循与输出质量。
+  \item MIT 许可证来自 Hugging Face 官方模型卡与 LICENSE，而非仅来自 Arena 榜单标注；正式商用仍应以官方 LICENSE 文件和用户自身合规审查为准。
+\end{itemize}
+
+\section{局限性与统计解释}
+
+Arena 的榜单是用户偏好和在线交互信号的聚合结果，适合观察真实用户场景中的相对偏好，但不应与封闭、可复现实验基准完全等同。本文尤其注意以下限制：
+
+\begin{itemize}
+  \item \textbf{样本量差异。} Text Overall 有 3,357 票，WebDev 有 1,641 票，而 Expert 只有 340 票。样本量越小，排名区间越容易扩大。
+  \item \textbf{排名区间比单点排名更重要。} WebDev 的 2--2 很稳定；Text Coding 的 2--46 则说明模型可能处于前列，但精确名次不稳定。
+  \item \textbf{榜单口径不同。} Text、WebDev 和 Agent 衡量的任务形态不同，不能简单把第2、第10、第25横向相加得出一个统一总分。
+  \item \textbf{动态更新。} Arena 页面会持续更新。本文所有结论均对应 2026年6月17日抓取快照。
+\end{itemize}
+
+\section{结论}
+
+基于 Arena Leaderboard 的多页面证据，GLM-5.2 当前最值得强调的上榜方面是：WebDev 第2的强势与稳定性、Text Coding 和 Hard Prompts 的相对优势、Agent 信号榜中任务完成与工具可靠性相关指标的靠前位置。若面向实际选型，GLM-5.2 更适合作为代码/前端开发、复杂提示、长上下文与 Agent 工作流中的重点候选；若任务重心是创意写作、专家问答或数学偏好榜，则当前 Arena 快照无法证明其拥有同等领先优势，需要结合专门 benchmark 与业务内测进一步验证。
+
+\appendix
+\section{本地留存文件}
+
+\begin{longtable}{p{4.2cm}p{10.3cm}}
+\caption{本地证据文件清单}\\
+\toprule
+类型 & 文件 \\
+\midrule
+\endfirsthead
+\toprule
+类型 & 文件 \\
+\midrule
+\endhead
+结构化数据 & \texttt{data/glm52\_rankings\_corrected.csv}；\texttt{data/glm52\_rankings\_corrected.json}；\texttt{data/glm52\_agent\_signals.csv} \\
+原始网页备份 & \texttt{data/overview.html}；\texttt{data/text\_overall.html}；\texttt{data/text\_coding.html}；\texttt{data/text\_hard\_prompts.html}；\texttt{data/text\_expert.html}；\texttt{data/text\_creative\_writing.html}；\texttt{data/text\_instruction\_following.html}；\texttt{data/text\_longer\_query.html}；\texttt{data/webdev\_overall.html}；\texttt{data/webdev\_labs.html}；\texttt{data/agent.html}；\texttt{data/huggingface\_glm52\_README.md}；\texttt{data/huggingface\_glm52\_LICENSE}；\texttt{data/huggingface\_glm52\_config.json} \\
+页面截图 & \texttt{screenshots/arena\_webdev\_glm52.png}；\texttt{screenshots/arena\_text\_overall\_glm52.png}；\texttt{screenshots/arena\_agent\_glm52.png}；\texttt{screenshots/arena\_text\_coding\_glm52.png}；\texttt{screenshots/arena\_text\_hard\_prompts\_glm52.png}；\texttt{screenshots/arena\_text\_expert\_glm52.png}；\texttt{screenshots/arena\_text\_creative\_writing\_glm52.png}；\texttt{screenshots/arena\_text\_instruction\_following\_glm52.png}；\texttt{screenshots/arena\_text\_longer\_query\_glm52.png}；\texttt{screenshots/arena\_agent\_signals\_glm52.png} \\
+下载图片与图表 & \texttt{figures/arena\_preview.jpg}；\texttt{figures/agent\_leaderboard\_og.jpg}；\texttt{figures/glm52\_text\_ranks.png}；\texttt{figures/glm52\_agent\_signals.png}；\texttt{figures/huggingface\_glm52\_bench\_52.png} \\
+\bottomrule
+\end{longtable}
+
+\section{补充截图}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth]{arena_text_coding_glm52.png}
+\caption{Text Coding}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth]{arena_text_hard_prompts_glm52.png}
+\caption{Text Hard Prompts}
+\end{subfigure}
+\caption{GLM-5.2 在 Text 侧强项细分榜中的页面截图。}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth]{arena_text_instruction_following_glm52.png}
+\caption{Instruction Following}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth]{arena_text_longer_query_glm52.png}
+\caption{Longer Query}
+\end{subfigure}
+\caption{GLM-5.2 在指令遵循与长查询相关细分榜中的页面截图。}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth]{arena_text_expert_glm52.png}
+\caption{Expert}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth]{arena_text_creative_writing_glm52.png}
+\caption{Creative Writing}
+\end{subfigure}
+\caption{GLM-5.2 在 Expert 与 Creative Writing 细分榜中的页面截图。}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{arena_agent_signals_glm52.png}
+\caption{Agent Arena 信号榜页面截图，用于复核 Confirmed Success 等信号榜位置。}
+\end{figure}
+
+\end{document}

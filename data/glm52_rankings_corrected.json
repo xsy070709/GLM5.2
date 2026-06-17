@@ -1,0 +1,190 @@
+{
+  "capture_date": "2026-06-17",
+  "model": "glm-5.2 (max) / GLM 5.2 (Max)",
+  "license": "MIT",
+  "license_source": "https://huggingface.co/zai-org/GLM-5.2 and local data/huggingface_glm52_LICENSE",
+  "provider": "Z.ai",
+  "official_release": {
+    "repository": "zai-org/GLM-5.2",
+    "source": "https://huggingface.co/zai-org/GLM-5.2",
+    "task": "text-generation",
+    "library": "transformers",
+    "format": "safetensors",
+    "languages": [
+      "English",
+      "Chinese"
+    ],
+    "model_size": "753B params",
+    "architecture": "GlmMoeDsaForCausalLM",
+    "context": "1M tokens",
+    "max_position_embeddings": 1048576,
+    "dtype": "bfloat16"
+  },
+  "text_ranks": [
+    {
+      "area": "Text Overall",
+      "url": "https://arena.ai/leaderboard/text",
+      "updated": "2026-06-16",
+      "rank": 25,
+      "rank_spread": "8-37",
+      "score": "1471±10",
+      "model_votes": "3,357",
+      "board_size": "6,917,183 votes / 367 models",
+      "price": "$1.40 / $4.40",
+      "context": "1M",
+      "note": "Text Arena overall leaderboard."
+    },
+    {
+      "area": "Expert",
+      "url": "https://arena.ai/leaderboard/text/expert",
+      "updated": "2026-06-16",
+      "rank": 29,
+      "rank_spread": "4-85",
+      "score": "1489±31",
+      "model_votes": "340",
+      "board_size": "",
+      "price": "$1.40 / $4.40",
+      "context": "1M",
+      "note": "Low sample count; very wide rank spread."
+    },
+    {
+      "area": "Hard Prompts",
+      "url": "https://arena.ai/leaderboard/text/hard-prompts",
+      "updated": "2026-06-16",
+      "rank": 17,
+      "rank_spread": "6-36",
+      "score": "1497±13",
+      "model_votes": "2,148",
+      "board_size": "",
+      "price": "$1.40 / $4.40",
+      "context": "1M",
+      "note": "Best text-side non-coding rank after Coding."
+    },
+    {
+      "area": "Coding",
+      "url": "https://arena.ai/leaderboard/text/coding",
+      "updated": "2026-06-16",
+      "rank": 11,
+      "rank_spread": "2-46",
+      "score": "1526±20",
+      "model_votes": "913",
+      "board_size": "",
+      "price": "$1.40 / $4.40",
+      "context": "1M",
+      "note": "Strongest Text Arena specialty category."
+    },
+    {
+      "area": "Math",
+      "url": "https://arena.ai/leaderboard",
+      "updated": "2026-06-16",
+      "rank": null,
+      "rank_spread": "-",
+      "score": "-",
+      "model_votes": "-",
+      "board_size": "",
+      "price": "$1.40 / $4.40",
+      "context": "1M",
+      "note": "Overview showed no visible GLM-5.2 math rank at capture time."
+    },
+    {
+      "area": "Creative Writing",
+      "url": "https://arena.ai/leaderboard/text/creative-writing",
+      "updated": "2026-06-16",
+      "rank": 29,
+      "rank_spread": "8-57",
+      "score": "1445±24",
+      "model_votes": "623",
+      "board_size": "",
+      "price": "$1.40 / $4.40",
+      "context": "1M",
+      "note": "Creative writing placement trails coding and hard prompts."
+    },
+    {
+      "area": "Instruction Following",
+      "url": "https://arena.ai/leaderboard/text/instruction-following",
+      "updated": "2026-06-16",
+      "rank": 19,
+      "rank_spread": "7-43",
+      "score": "1468±18",
+      "model_votes": "1,122",
+      "board_size": "",
+      "price": "$1.40 / $4.40",
+      "context": "1M",
+      "note": "Mid-to-upper placement with moderate uncertainty."
+    },
+    {
+      "area": "Longer Query",
+      "url": "https://arena.ai/leaderboard/text/longer-query",
+      "updated": "2026-06-16",
+      "rank": 19,
+      "rank_spread": "6-41",
+      "score": "1485±16",
+      "model_votes": "1,468",
+      "board_size": "",
+      "price": "$1.40 / $4.40",
+      "context": "1M",
+      "note": "Similar rank to instruction following."
+    }
+  ],
+  "code_agent_ranks": [
+    {
+      "area": "Code Arena - WebDev Overall",
+      "url": "https://arena.ai/leaderboard/code/webdev",
+      "updated": "2026-06-16",
+      "rank": 2,
+      "rank_spread": "2-2",
+      "score": "1595+16/-16",
+      "model_votes": "1,641",
+      "board_size": "381,168 votes / 90 models",
+      "price": "$1.40 / $4.40",
+      "context": "1M",
+      "note": "Highest-confidence GLM-5.2 placement captured in this report."
+    },
+    {
+      "area": "Code Arena - WebDev Labs",
+      "url": "https://arena.ai/leaderboard/code/webdev?rankBy=labs",
+      "updated": "2026-06-16",
+      "rank": 2,
+      "rank_spread": "2-2",
+      "score": "1595+16/-16",
+      "model_votes": "1,641",
+      "board_size": "381,168 votes / 90 models",
+      "price": "$1.40 / $4.40",
+      "context": "1M",
+      "note": "Z.ai ranked second among labs for WebDev."
+    },
+    {
+      "area": "Agent Arena - Overall",
+      "url": "https://arena.ai/leaderboard/agent",
+      "updated": "2026-06-15",
+      "rank": 10,
+      "rank_spread": "3-13",
+      "score": "Net Improvement 4.37%±2.48%",
+      "model_votes": "9,625 sessions",
+      "board_size": "748,138 sessions / 27 models",
+      "price": "",
+      "context": "",
+      "note": "Provider shown as Z.ai / MIT / SiliconFlow."
+    }
+  ],
+  "agent_signals": [
+    {
+      "signal": "Confirmed Success",
+      "rank": 3,
+      "value": "9.43%±4.52%",
+      "interpretation": "Real task completion signal."
+    },
+    {
+      "signal": "Praise vs Complaint",
+      "rank": 3,
+      "value": "14.88%±9.11%",
+      "interpretation": "User feedback sentiment signal."
+    },
+    {
+      "signal": "Tool Hallucination",
+      "rank": 2,
+      "value": "1.86%±0.23%",
+      "interpretation": "Arena's signal leaderboard places GLM-5.2 near the top."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+area,url,updated,rank,rank_spread,score,model_votes,board_size,price,context,note
+Text Overall,https://arena.ai/leaderboard/text,2026-06-16,25,8-37,1471±10,"3,357","6,917,183 votes / 367 models",$1.40 / $4.40,1M,Text Arena overall leaderboard.
+Expert,https://arena.ai/leaderboard/text/expert,2026-06-16,29,4-85,1489±31,340,,$1.40 / $4.40,1M,Low sample count; very wide rank spread.
+Hard Prompts,https://arena.ai/leaderboard/text/hard-prompts,2026-06-16,17,6-36,1497±13,"2,148",,$1.40 / $4.40,1M,Best text-side non-coding rank after Coding.
+Coding,https://arena.ai/leaderboard/text/coding,2026-06-16,11,2-46,1526±20,913,,$1.40 / $4.40,1M,Strongest Text Arena specialty category.
+Math,https://arena.ai/leaderboard,2026-06-16,,-,-,-,,$1.40 / $4.40,1M,Overview showed no visible GLM-5.2 math rank at capture time.
+Creative Writing,https://arena.ai/leaderboard/text/creative-writing,2026-06-16,29,8-57,1445±24,623,,$1.40 / $4.40,1M,Creative writing placement trails coding and hard prompts.
+Instruction Following,https://arena.ai/leaderboard/text/instruction-following,2026-06-16,19,7-43,1468±18,"1,122",,$1.40 / $4.40,1M,Mid-to-upper placement with moderate uncertainty.
+Longer Query,https://arena.ai/leaderboard/text/longer-query,2026-06-16,19,6-41,1485±16,"1,468",,$1.40 / $4.40,1M,Similar rank to instruction following.
+Code Arena - WebDev Overall,https://arena.ai/leaderboard/code/webdev,2026-06-16,2,2-2,1595+16/-16,"1,641","381,168 votes / 90 models",$1.40 / $4.40,1M,Highest-confidence GLM-5.2 placement captured in this report.
+Code Arena - WebDev Labs,https://arena.ai/leaderboard/code/webdev?rankBy=labs,2026-06-16,2,2-2,1595+16/-16,"1,641","381,168 votes / 90 models",$1.40 / $4.40,1M,Z.ai ranked second among labs for WebDev.
+Agent Arena - Overall,https://arena.ai/leaderboard/agent,2026-06-15,10,3-13,Net Improvement 4.37%±2.48%,"9,625 sessions","748,138 sessions / 27 models",,,Provider shown as Z.ai / MIT / SiliconFlow.
